@@ -1,11 +1,13 @@
 param(
-  [string]$RepoName = "dragons-and-distractions-card-preview"
+  [string]$RepoName = "dragons-and-distractions-card-preview",
+  [string]$Owner = "WhatsYourWhy"
 )
 
 $ErrorActionPreference = "Stop"
 
 $root = "C:\Users\Justin\dnd-card-kit\preview"
 Set-Location $root
+$fullRepo = "$Owner/$RepoName"
 
 $authOk = $false
 try {
@@ -32,16 +34,16 @@ if ($status) {
 
 $repoViewOk = $false
 try {
-  gh repo view $RepoName | Out-Null
+  gh repo view $fullRepo | Out-Null
   $repoViewOk = $true
 } catch {
   $repoViewOk = $false
 }
 
 if (-not $repoViewOk) {
-  gh repo create $RepoName --public --source . --remote origin --push
+  gh repo create $fullRepo --public --source . --remote origin --push
 } else {
-  $remoteUrl = "https://github.com/WhatsYourWhy/$RepoName.git"
+  $remoteUrl = "https://github.com/$fullRepo.git"
   $originExists = $false
   try {
     git remote get-url origin | Out-Null
@@ -59,4 +61,4 @@ if (-not $repoViewOk) {
 
 Write-Host ""
 Write-Host "Preview repo published."
-Write-Host "Check the Actions tab in https://github.com/WhatsYourWhy/$RepoName for the Pages deployment URL."
+Write-Host "Check the Actions tab in https://github.com/$fullRepo for the Pages deployment URL."
